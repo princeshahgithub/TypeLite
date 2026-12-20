@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Demo - TypeLite</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .premium-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .premium-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .premium-header h1 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .premium-features {
+            background: var(--muted);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .feature-list li:before {
+            content: "";
+            color: #22c55e;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .payment-form {
+            background: var(--muted);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--fg);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--bg);
+            color: var(--fg);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.1);
+        }
+
+        .payment-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .payment-btn:hover {
+            background: #9333ea;
+            transform: translateY(-2px);
+        }
+
+        .price-tag {
+            text-align: center;
+            margin: 1rem 0;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .success-message {
+            display: none;
+            background: #22c55e;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <main class="premium-container">
+        <a href="index.html" class="back-link">← Back to Typing Test</a>
+        
+        
+        <div class="login-required" id="loginRequired" style="display: none;">
+            <div class="premium-header">
+                <h1>Login Required</h1>
+                <p>Please log in to upgrade to Premium</p>
+            </div>
+            <div style="text-align: center; margin: 2rem 0;">
+                <a href="login.html" class="payment-btn" style="display: inline-block; text-decoration: none; margin-right: 1rem;">Login</a>
+                <a href="register.html" class="payment-btn" style="display: inline-block; text-decoration: none; background: var(--muted); color: var(--fg);">Register</a>
+            </div>
+        </div>
+
+        
+        <div class="already-premium" id="alreadyPremium" style="display: none;">
+            <div class="premium-header">
+                <h1>You're Already Premium!</h1>
+                <p>You have full access to all premium features</p>
+            </div>
+            <div style="text-align: center; margin: 2rem 0;">
+                <a href="index.html" class="payment-btn" style="display: inline-block; text-decoration: none;">Back to Typing Test</a>
+            </div>
+        </div>
+
+        
+        <div class="premium-upgrade" id="premiumUpgrade">
+            <div class="premium-header">
+                <h1>Premium Demo</h1>
+                <p>Premium is shown as a labeled demo state in this import. No payment is collected.</p>
+                <div class="user-info" id="userInfo" style="font-size: 0.9rem; color: var(--subtle); margin-top: 0.5rem;"></div>
+            </div>
+
+        <div class="premium-features">
+            <h3>Premium Features Include:</h3>
+            <ul class="feature-list">
+                <li>Background Music with 3 named tracks and custom upload</li>
+                <li>Expert Difficulty Level</li>
+                <li>Expert Difficulty Level</li>
+            </ul>
+        </div>
+
+        
+
+        <div class="payment-form"><h3>Demo Only</h3><p>Premium activation requires a real hosted payment provider and the missing PHP backend. No card details are collected here.</p><a href="index.html" class="payment-btn" style="display:block;text-align:center;text-decoration:none;">Back to Typing Test</a></div></main>
+
+    <script>
+        async function checkAuth() {
+            try {
+                const response = await fetch('php/me.php');
+                const data = await response.json();
+                if (data.authenticated) {
+                    document.getElementById('userInfo').textContent = `Logged in as: ${data.username}`;
+                    document.getElementById('loginRequired').style.display = 'none';
+                    document.getElementById('alreadyPremium').style.display = data.is_premium ? 'block' : 'none';
+                    document.getElementById('premiumUpgrade').style.display = data.is_premium ? 'none' : 'block';
+                } else {
+                    document.getElementById('loginRequired').style.display = 'block';
+                    document.getElementById('alreadyPremium').style.display = 'none';
+                    document.getElementById('premiumUpgrade').style.display = 'none';
+                }
+            } catch (error) {
+                document.getElementById('loginRequired').style.display = 'block';
+                document.getElementById('alreadyPremium').style.display = 'none';
+                document.getElementById('premiumUpgrade').style.display = 'none';
+            }
+        }
+        checkAuth();
+    </script>
+</body>
+</html>

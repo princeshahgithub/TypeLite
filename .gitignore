@@ -1,0 +1,7 @@
+.env
+*.env
+config.php
+db.php
+*.sql.bak
+node_modules/
+.DS_Store
