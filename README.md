@@ -64,3 +64,9 @@ Premium is a labeled demo state only in this import. No payment form is included
 ## Database
 
 `database_setup.sql` defines `users`, `results`, and optional `sessions` tables for MySQL. It contains schema only and no seeded users or results.
+
+## Live demo
+
+Static GitHub Pages demo in `docs/index.html`: typing test with Time and Words modes, Beginner, Standard, and Expert difficulty, live WPM, accuracy, and timer, results with world-record comparison, sample leaderboard and profile, demo login and register, and premium shown as a labeled demo state with no payment form. PHP, MySQL, and real accounts cannot run on GitHub Pages.
+
+Validate the demo with `node tools/validate-demo.mjs`.
