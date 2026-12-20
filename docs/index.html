@@ -78,7 +78,7 @@ canvas{width:100%;height:220px;background:var(--card2);border-radius:12px}
 <div class="group"><label>Difficulty</label><div class="segmented" id="diffSeg">
 <button class="seg active" data-diff="beginner">Beginner</button>
 <button class="seg" data-diff="standard">Standard</button>
-<button class="seg" data-diff="expert">Expert<span class="pro">PRO</span></button></div></div>
+<button class="seg" data-diff="expert">Expert<span class="pro" id="expertPro">PRO</span></button></div></div>
 <div class="group" id="timeGroup"><label>Duration</label><div class="segmented" id="timeSeg">
 <button class="seg active" data-seconds="60">60s</button><button class="seg" data-seconds="30">30s</button><button class="seg" data-seconds="120">120s</button></div></div>
 <div class="group" id="wordGroup" style="display:none"><label>Word count</label><div class="segmented" id="wordSeg">
@@ -89,7 +89,7 @@ canvas{width:100%;height:220px;background:var(--card2);border-radius:12px}
 <select id="musicTrack" style="width:auto"><option value="none">Off</option><option value="electronic">Electronic</option><option value="lofi">Lo-Fi</option><option value="upbeat">Upbeat</option></select>
 <button class="ghost" id="musicPlay">Play</button>
 </div>
-<button class="ghost" id="musicBtn">Music<span class="pro">PRO</span></button>
+<button class="ghost" id="musicBtn">Music<span class="pro" id="musicPro">PRO</span></button>
 <button class="primary" id="restartBtn">Restart &#8635;</button>
 </div>
 </div>
@@ -141,7 +141,7 @@ canvas{width:100%;height:220px;background:var(--card2);border-radius:12px}
 <section class="view" id="view-profile">
 <h1>Profile</h1>
 <div class="panel"><h2 id="profileName">Prince</h2>
-<p class="muted" id="profileMeta">Demo account, Premium demo active</p>
+<p class="muted" id="profileMeta">Demo account, Premium not activated</p>
 <div class="bar"><i id="xpBar" style="width:64%"></i></div>
 <p class="muted" id="xpText">Level 8, 6,420 XP, 580 XP to Level 9</p></div>
 <div class="grid">
@@ -176,16 +176,19 @@ canvas{width:100%;height:220px;background:var(--card2);border-radius:12px}
 </section>
 
 <section class="view" id="view-premium">
-<h1>Premium</h1>
+<h1>Upgrade to Premium</h1>
 <div class="panel">
-<h2>Premium demo</h2>
-<p class="muted">Expert coder difficulty and background music are shown as a labeled demo state. There is no payment form and no card collection in this demo.</p>
+<h2>$9.99/month</h2>
+<p class="muted">Premium demo only. No payment is taken on GitHub Pages, there is no payment form and no card collection in this demo.</p>
 <div class="grid">
-<div class="panel"><h2>Expert difficulty</h2><p class="muted">Code and technical snippets.</p></div>
-<div class="panel"><h2>Background music</h2><p class="muted">Electronic, Lo-Fi, and Upbeat generated demo tones.</p></div>
-<div class="panel"><h2>Premium badge</h2><p class="muted">Gold PRO badge on leaderboard and profile.</p></div>
+<div class="panel"><h2><span style="color:var(--green)">&#10003;</span> Expert Mode</h2><p class="muted">Code and technical snippets.</p></div>
+<div class="panel"><h2><span style="color:var(--green)">&#10003;</span> Background Music</h2><p class="muted">Electronic, Lo-Fi, and Upbeat generated demo tones.</p></div>
+<div class="panel"><h2><span style="color:var(--green)">&#10003;</span> Ad-Free Experience</h2><p class="muted">No advertisements in the typing test.</p></div>
+<div class="panel"><h2><span style="color:var(--green)">&#10003;</span> Priority Support</h2><p class="muted">Priority help for Premium members.</p></div>
 </div>
-<button class="primary" id="premiumToggle">Premium demo is on</button>
+<p class="muted" id="premiumMsg" role="status">Premium is not activated. Expert and Music show PRO badges.</p>
+<button class="primary" id="premiumToggle">Activate Premium demo</button>
+<button class="ghost" data-goto="home">Back to Home</button>
 </div>
 </section>
 </main>
@@ -197,7 +200,7 @@ beginner:"the of and to in is you that it he was for on are as with his they at 
 standard:["the quick brown fox jumps over the lazy dog near the river bank","practice makes progress when you type with calm steady rhythm every day","a journey of a thousand miles begins with a single careful step forward","good design is honest clear and useful for the people who rely on it","the sun rises over the quiet town and lights the streets with gold"],
 expert:["const total = items.reduce((sum, item) => sum + item.price, 0);","function binarySearch(arr, target) { let lo = 0; let hi = arr.length - 1; }","SELECT username, wpm FROM results ORDER BY wpm DESC LIMIT 10;","if (accuracy >= 95 && wpm > 80) { unlockExpertMode(); }","class Queue { constructor() { this.items = []; } enqueue(x) { this.items.push(x); } }"]
 };
-var state={mode:"time",diff:"beginner",seconds:60,wordTarget:25,text:"",typed:"",started:0,timer:null,finished:false,samples:[],premium:true,user:"Prince",tests:128,xp:6420,bestTime:86,bestWords:79};
+var state={mode:"time",diff:"beginner",seconds:60,wordTarget:25,text:"",typed:"",started:0,timer:null,finished:false,samples:[],premium:false,user:"Prince",tests:128,xp:6420,bestTime:86,bestWords:79};
 var lbData=[
 {name:"Aarav",wpm:112,acc:98,raw:118,xp:9120,date:"2026-12-18",dur:60,period:"all",pro:true},
 {name:"Meera",wpm:104,acc:97,raw:109,xp:8840,date:"2026-12-19",dur:60,period:"weekly",pro:true},
@@ -321,11 +324,19 @@ osc.type=track==="electronic"?"sawtooth":"sine";gain.gain.value=0.04;
 osc.connect(gain);gain.connect(audioCtx.destination);osc.start();
 $("musicPlay").textContent="Stop";
 });
+function renderPremium(){
+$("expertPro").style.display=state.premium?"none":"";
+$("musicPro").style.display=state.premium?"none":"";
+$("premiumToggle").textContent=state.premium?"Deactivate Premium demo":"Activate Premium demo";
+$("premiumMsg").textContent=state.premium?"Premium activated (demo). Expert Mode and Background Music are unlocked, PRO badges removed. No payment was taken.":"Premium is not activated. Expert and Music show PRO badges.";
+$("profileMeta").textContent=state.premium?"Demo account, Premium activated (demo)":"Demo account, Premium not activated";
+}
 $("premiumToggle").addEventListener("click",function(){
 state.premium=!state.premium;
-this.textContent=state.premium?"Premium demo is on":"Premium demo is off, tap to enable";
-$("profileMeta").textContent="Demo account, Premium demo "+(state.premium?"active":"off");
+renderPremium();
+if(state.premium)show("home");
 });
+renderPremium();
 $("loginForm").addEventListener("submit",function(e){e.preventDefault();
 state.user=$("loginUser").value||"Prince";$("authBtn").textContent=state.user;
 $("profileName").textContent=state.user;show("profile")});
