@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeLite Typing Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1115;--card:#1a1f2a;--card2:#161b22;--text:#e5e7eb;--sub:#9aa3af;--border:#2a303b;--accent:#7c3aed;--ok:#22c55e;--err:#ef4444;--gold:#f59e0b}
+body.light{--bg:#f8fafc;--card:#ffffff;--card2:#f1f5f9;--text:#0f172a;--sub:#475569;--border:#e2e8f0;--accent:#6d28d9;--ok:#16a34a;--err:#dc2626}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+button,input,select{font:inherit}.navbar{background:var(--card2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+.nav-in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:26px;padding:14px 20px}
+.brand{font-weight:800;font-size:22px}.brand span{color:var(--accent)}
+.nav{display:flex;gap:6px;flex-wrap:wrap}.nav button{background:none;border:0;color:var(--sub);padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:600}
+.nav button.active{background:var(--accent);color:#fff}.spacer{flex:1}
+.icon-btn,.login-btn{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600}
+.login-btn{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:1180px;margin:auto;padding:28px 20px 60px}
+.note{color:var(--sub);font-size:13px;margin:0 0 18px}
+.toolbar{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px}
+.left{display:flex;gap:22px;flex-wrap:wrap}.group label{display:block;color:var(--sub);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px}
+.segmented{display:flex;background:var(--card2);border:1px solid var(--border);border-radius:999px;padding:3px}
+.seg{border:0;background:none;color:var(--sub);padding:7px 15px;border-radius:999px;cursor:pointer;font-weight:600}
+.seg.active{background:var(--accent);color:#fff}.pro{color:var(--gold);font-size:10px;font-weight:800;margin-left:4px}
+.right{display:flex;gap:10px;align-items:flex-end}
+.primary{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 20px;font-weight:700;cursor:pointer}
+.ghost{background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer}
+.test{background:var(--card);border:1px solid var(--border);border-radius:16px;margin-top:18px;padding:34px;min-height:230px;cursor:text;outline:none}
+.test:focus{border-color:var(--accent)}
+.words{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:27px;line-height:1.75;color:var(--sub);word-break:break-word}
+.words .ch.correct{color:var(--ok)}.words .ch.wrong{color:var(--err);text-decoration:underline}
+.words .ch.current{background:var(--accent);color:#fff;border-radius:3px}
+.hint{color:var(--sub);margin-top:18px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;text-align:center}
+.stat .label{display:block;color:var(--sub);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.stat .value{font-size:34px;font-weight:800}
+.view{display:none}.view.active{display:block}
+h1{font-size:30px;margin:6px 0 18px}h2{margin:0 0 14px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.big{font-size:36px;font-weight:800}.muted{color:var(--sub)}
+table{width:100%;border-collapse:collapse}th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--border)}
+th{color:var(--sub);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.crown{color:var(--gold);font-weight:800}.badge{color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+select,input[type=text],input[type=email],input[type=password]{background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:11px 13px;width:100%}
+form{display:grid;gap:13px;max-width:440px}form label{font-weight:600;font-size:14px}
+.bar{height:12px;background:var(--card2);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+canvas{width:100%;height:220px;background:var(--card2);border-radius:12px}
+.music{display:none;gap:8px;align-items:center}.music.open{display:flex}
+@media(max-width:700px){.words{font-size:21px}.stats{grid-template-columns:1fr}.test{padding:22px}}
+</style>
+</head>
+<body>
+<header class="navbar"><div class="nav-in">
+<div class="brand"><span>&#9000;</span> TypeLite</div>
+<nav class="nav" id="mainNav">
+<button data-view="home" class="active">Home</button>
+<button data-view="leaderboard">Leaderboard</button>
+<button data-view="profile">Profile</button>
+<button data-view="premium">Premium</button>
+</nav>
+<div class="spacer"></div>
+<button class="icon-btn" id="themeToggle" title="Toggle theme">Theme</button>
+<button class="login-btn" id="authBtn">login</button>
+</div></header>
+<main>
+<p class="note">Static demo with sample data. PHP, MySQL, and real accounts cannot run on GitHub Pages. Nothing is stored or sent.</p>
+
+<section class="view active" id="view-home">
+<div class="toolbar">
+<div class="left">
+<div class="group"><label>Mode</label><div class="segmented" id="modeSeg">
+<button class="seg active" data-mode="time">Time</button><button class="seg" data-mode="words">Words</button></div></div>
+<div class="group"><label>Difficulty</label><div class="segmented" id="diffSeg">
+<button class="seg active" data-diff="beginner">Beginner</button>
+<button class="seg" data-diff="standard">Standard</button>
+<button class="seg" data-diff="expert">Expert<span class="pro">PRO</span></button></div></div>
+<div class="group" id="timeGroup"><label>Duration</label><div class="segmented" id="timeSeg">
+<button class="seg active" data-seconds="60">60s</button><button class="seg" data-seconds="30">30s</button><button class="seg" data-seconds="120">120s</button></div></div>
+<div class="group" id="wordGroup" style="display:none"><label>Word count</label><div class="segmented" id="wordSeg">
+<button class="seg active" data-words="25">25</button><button class="seg" data-words="50">50</button><button class="seg" data-words="100">100</button></div></div>
+</div>
+<div class="right">
+<div class="music" id="musicBox">
+<select id="musicTrack" style="width:auto"><option value="none">Off</option><option value="electronic">Electronic</option><option value="lofi">Lo-Fi</option><option value="upbeat">Upbeat</option></select>
+<button class="ghost" id="musicPlay">Play</button>
+</div>
+<button class="ghost" id="musicBtn">Music<span class="pro">PRO</span></button>
+<button class="primary" id="restartBtn">Restart &#8635;</button>
+</div>
+</div>
+<section class="test" id="testArea" tabindex="0" aria-label="Typing test">
+<div class="words" id="words"></div>
+<p class="hint" id="testHint">Click here and start typing. Paste is blocked, Backspace corrects.</p>
+</section>
+<section class="stats">
+<div class="stat"><span class="label">WPM</span><span class="value" id="statWpm">0</span></div>
+<div class="stat"><span class="label">Accuracy</span><span class="value" id="statAcc">100%</span></div>
+<div class="stat"><span class="label">Time</span><span class="value" id="statTime">60s</span></div>
+</section>
+</section>
+
+<section class="view" id="view-results">
+<h1>Result</h1>
+<div class="grid">
+<div class="panel"><span class="muted">WPM</span><div class="big" id="resWpm">0</div></div>
+<div class="panel"><span class="muted">Accuracy</span><div class="big" id="resAcc">0%</div></div>
+<div class="panel"><span class="muted">Raw WPM</span><div class="big" id="resRaw">0</div></div>
+<div class="panel"><span class="muted">Consistency</span><div class="big" id="resCons">0%</div></div>
+</div>
+<div class="panel"><h2>Characters</h2><p id="resChars" class="muted">Correct 0, incorrect 0, missed 0, extra 0</p>
+<canvas id="resChart" width="1000" height="220"></canvas></div>
+<div class="panel"><h2>World Record Comparison</h2>
+<p>World Record <strong>216 WPM</strong> by <strong>Barbara Blackburn</strong></p>
+<div class="bar"><i id="wrBar" style="width:0%"></i></div>
+<p class="muted" id="wrText">Your score is 0% of the world record, gap 216 WPM.</p></div>
+<button class="primary" id="againBtn">Restart test</button>
+<button class="ghost" data-goto="leaderboard">Leaderboard</button>
+</section>
+
+<section class="view" id="view-leaderboard">
+<h1>Leaderboard</h1>
+<div class="panel">
+<div class="filters">
+<div class="segmented" id="lbSeg">
+<button class="seg active" data-lb="all">All-time</button><button class="seg" data-lb="weekly">Weekly XP</button>
+<button class="seg" data-lb="daily">Daily</button><button class="seg" data-lb="personal">My Time</button></div>
+<select id="lbDuration" style="width:auto"><option value="60">60s</option><option value="30">30s</option><option value="120">120s</option></select>
+<select id="lbSort" style="width:auto"><option value="wpm">Sort WPM</option><option value="accuracy">Sort accuracy</option><option value="xp">Sort XP</option></select>
+</div>
+<table><thead><tr><th>Rank</th><th>User</th><th>WPM</th><th>Accuracy</th><th>Raw</th><th>XP</th><th>Date</th></tr></thead>
+<tbody id="lbBody"></tbody></table>
+<p class="muted">Sample leaderboard data for the static demo.</p>
+</div>
+</section>
+
+<section class="view" id="view-profile">
+<h1>Profile</h1>
+<div class="panel"><h2 id="profileName">Prince</h2>
+<p class="muted" id="profileMeta">Demo account, Premium demo active</p>
+<div class="bar"><i id="xpBar" style="width:64%"></i></div>
+<p class="muted" id="xpText">Level 8, 6,420 XP, 580 XP to Level 9</p></div>
+<div class="grid">
+<div class="panel"><span class="muted">Tests completed</span><div class="big" id="profTests">128</div></div>
+<div class="panel"><span class="muted">Typing time</span><div class="big" id="profTime">3.4 h</div></div>
+<div class="panel"><span class="muted">Best time based</span><div class="big" id="profBestTime">86 WPM</div></div>
+<div class="panel"><span class="muted">Best word based</span><div class="big" id="profBestWords">79 WPM</div></div>
+</div>
+</section>
+
+<section class="view" id="view-login">
+<h1>Login</h1><div class="panel">
+<form id="loginForm">
+<label>Username or email<input type="text" id="loginUser" value="Prince" required></label>
+<label>Password<input type="password" id="loginPass" value="demo-password" required></label>
+<button class="primary" type="submit">Login</button>
+<p class="muted">Demo login only. No credentials are checked, stored, or sent.</p>
+<p>No account? <a href="#" id="gotoRegister">Register</a></p>
+</form></div>
+</section>
+
+<section class="view" id="view-register">
+<h1>Register</h1><div class="panel">
+<form id="registerForm">
+<label>Username<input type="text" id="regUser" required></label>
+<label>Email<input type="email" id="regEmail" required></label>
+<label>Password, minimum 12 characters<input type="password" id="regPass" minlength="12" required></label>
+<label>Verify password<input type="password" id="regPass2" minlength="12" required></label>
+<button class="primary" type="submit">Register</button>
+<p class="muted" id="regMsg">Demo registration only. Nothing is stored or sent.</p>
+</form></div>
+</section>
+
+<section class="view" id="view-premium">
+<h1>Premium</h1>
+<div class="panel">
+<h2>Premium demo</h2>
+<p class="muted">Expert coder difficulty and background music are shown as a labeled demo state. There is no payment form and no card collection in this demo.</p>
+<div class="grid">
+<div class="panel"><h2>Expert difficulty</h2><p class="muted">Code and technical snippets.</p></div>
+<div class="panel"><h2>Background music</h2><p class="muted">Electronic, Lo-Fi, and Upbeat generated demo tones.</p></div>
+<div class="panel"><h2>Premium badge</h2><p class="muted">Gold PRO badge on leaderboard and profile.</p></div>
+</div>
+<button class="primary" id="premiumToggle">Premium demo is on</button>
+</div>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+var pools={
+beginner:"the of and to in is you that it he was for on are as with his they at be this have from or one had by word but what some we can out other were all there when up use your how said an each she which do their time will way about many then them would write like so these her long make thing see him two has look more day could go come did number sound no most people my over know water than call first who may down side been now find any new work part take get place made live where after back little only round man year came show every good me give our under name very through just form much great think say help low line differ turn cause mean before move right boy old too same tell does set three want air well also play small end put home read hand port large spell add even land here must big high such follow act why ask men change went light kind off need house picture try us again animal point mother world near build self earth father head stand own page should country found answer school grow study still learn plant cover food sun four between state keep eye never last let thought city tree cross farm hard start might story saw far sea draw left late run while press close night real life few north open seem together next white children begin got walk example ease paper group always music those both mark often letter until mile river car feet care second book carry took science eat room friend began idea fish mountain stop once base hear horse cut sure watch color face wood main enough plain girl usual young ready above ever red list though feel talk bird soon body dog family direct pose leave song measure door product black short numeral class wind question happen complete ship area half rock order fire south problem piece told knew pass since top whole king space heard best hour better true during hundred five remember step early hold west ground interest reach fast verb sing listen six table travel less morning ten simple several vowel toward war lay against pattern slow center love person money serve appear road map rain rule govern pull cold notice voice fall power town fine certain fly unit lead cry dark machine note wait plan figure star box noun field rest correct able pound done beauty drive stood contain front teach week final gave green oh quick develop ocean warm free minute strong special mind behind clear tail produce fact street inch lot nothing course stay wheel full force blue object decide surface deep moon island foot system busy test record boat common gold possible plane stead dry wonder laugh thousand ago ran check game shape yes hot miss brought heat snow tire bring distant fill east paint language among grand ball yet wave drop heart present heavy dance engine position arm wide sail material size vary settle speak weight general ice matter circle pair include divide syllable felt perhaps pick sudden count square reason length represent art subject region energy hunt probable bed brother egg ride cell believe fraction forest sit race window store summer train sleep prove lone leg exercise wall catch mount wish sky board joy winter written wild instrument kept glass grass cow job edge sign visit past soft fun bright gas weather month million bear finish happy hope flower clothe strange gone jump baby eight village meet root buy raise solve metal whether push seven paragraph third shall held hair describe cook floor either result burn hill safe cat century consider type law bit coast copy phrase silent tall sand soil roll temperature finger industry value fight lie beat excite natural view sense ear else quite broke case middle kill son lake moment scale loud spring observe child straight consonant nation dictionary milk speed method organ pay age section dress cloud surprise quiet stone tiny climb cool design poor lot experiment bottom key iron single stick flat twenty skin smile crease hole trade melody trip office receive row mouth exact symbol die least trouble shout except wrote seed tone join suggest clean break lady yard rise bad blow oil blood touch grew cent mix team wire cost lost brown wear garden equal sent choose fell fit flow fair bank collect save control decimal gentle woman captain practice separate difficult doctor please protect noon whose locate ring character insect caught period indicate radio spoke atom human history effect electric expect crop modern element hit student corner party supply bone rail imagine provide agree thus capital chair danger fruit rich thick soldier process operate guess necessary sharp wing create neighbor wash bat rather crowd corn compare poem string bell depend meat rub tube famous dollar stream fear sight thin triangle planet hurry chief colony clock mine tie enter major fresh search send yellow gun allow print dead spot desert suit current lift rose continue block chart hat sell success company subtract event particular deal swim term opposite wife shoe shoulder spread arrange camp invent cotton born determine quart nine truck noise level chance gather shop stretch throw shine property column molecule select wrong gray repeat require broad prepare salt nose plural anger claim continent oxygen sugar death pretty skill women season solution magnet silver thank branch match suffix especially fig afraid huge sister steel discuss forward similar guide experience score apple bought led pitch coat mass card band rope slip win dream evening condition feed tool total basic smell valley nor double seat arrive master track parent shore division sheet substance favor connect post spend chord fat glad original share station dad bread charge proper bar offer segment slave duck instant market degree populate chick dear enemy reply drink occur support speech nature range steam motion path liquid log meant quotient teeth shell neck".split(" "),
+standard:["the quick brown fox jumps over the lazy dog near the river bank","practice makes progress when you type with calm steady rhythm every day","a journey of a thousand miles begins with a single careful step forward","good design is honest clear and useful for the people who rely on it","the sun rises over the quiet town and lights the streets with gold"],
+expert:["const total = items.reduce((sum, item) => sum + item.price, 0);","function binarySearch(arr, target) { let lo = 0; let hi = arr.length - 1; }","SELECT username, wpm FROM results ORDER BY wpm DESC LIMIT 10;","if (accuracy >= 95 && wpm > 80) { unlockExpertMode(); }","class Queue { constructor() { this.items = []; } enqueue(x) { this.items.push(x); } }"]
+};
+var state={mode:"time",diff:"beginner",seconds:60,wordTarget:25,text:"",typed:"",started:0,timer:null,finished:false,samples:[],premium:true,user:"Prince",tests:128,xp:6420,bestTime:86,bestWords:79};
+var lbData=[
+{name:"Aarav",wpm:112,acc:98,raw:118,xp:9120,date:"2026-12-18",dur:60,period:"all",pro:true},
+{name:"Meera",wpm:104,acc:97,raw:109,xp:8840,date:"2026-12-19",dur:60,period:"weekly",pro:true},
+{name:"Prince",wpm:86,acc:96,raw:91,xp:6420,date:"2026-12-20",dur:60,period:"personal",pro:true},
+{name:"Kabir",wpm:92,acc:95,raw:98,xp:7310,date:"2026-12-20",dur:30,period:"daily",pro:false},
+{name:"Sana",wpm:88,acc:99,raw:90,xp:6980,date:"2026-12-17",dur:120,period:"all",pro:false},
+{name:"Dev",wpm:79,acc:94,raw:85,xp:5900,date:"2026-12-19",dur:30,period:"weekly",pro:false},
+{name:"Isha",wpm:97,acc:96,raw:103,xp:8020,date:"2026-12-20",dur:120,period:"daily",pro:true}
+];
+function $(id){return document.getElementById(id)}
+function show(view){
+document.querySelectorAll(".view").forEach(function(v){v.classList.remove("active")});
+$("view-"+view).classList.add("active");
+document.querySelectorAll("#mainNav button").forEach(function(b){b.classList.toggle("active",b.dataset.view===view)});
+document.title="TypeLite "+view.charAt(0).toUpperCase()+view.slice(1);
+if(view==="home")$("testArea").focus();
+}
+document.querySelectorAll("#mainNav button").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.view)})});
+document.querySelectorAll("[data-goto]").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.goto)})});
+$("themeToggle").addEventListener("click",function(){document.body.classList.toggle("light")});
+$("authBtn").addEventListener("click",function(){show(state.user?"profile":"login")});
+$("gotoRegister").addEventListener("click",function(e){e.preventDefault();show("register")});
+function seg(id,attr,fn){$(id).querySelectorAll(".seg").forEach(function(b){b.addEventListener("click",function(){
+$(id).querySelectorAll(".seg").forEach(function(x){x.classList.remove("active")});b.classList.add("active");fn(b.dataset[attr])})})}
+seg("modeSeg","mode",function(v){state.mode=v;$("timeGroup").style.display=v==="time"?"":"none";$("wordGroup").style.display=v==="words"?"":"none";restart()});
+seg("diffSeg","diff",function(v){if(v==="expert"&&!state.premium){show("premium");return}state.diff=v;restart()});
+seg("timeSeg","seconds",function(v){state.seconds=+v;restart()});
+seg("wordSeg","words",function(v){state.wordTarget=+v;restart()});
+function buildText(){
+if(state.diff==="beginner"){var out=[];var n=state.mode==="words"?state.wordTarget:80;
+for(var i=0;i<n;i++)out.push(pools.beginner[Math.floor(Math.random()*pools.beginner.length)]);return out.join(" ")}
+var pool=pools[state.diff];var parts=[];var target=state.mode==="words"?state.wordTarget*6:420;
+while(parts.join(" ").length<target)parts.push(pool[Math.floor(Math.random()*pool.length)]);
+return parts.join(" ");
+}
+function render(){
+var html="";
+for(var i=0;i<state.text.length;i++){var cls="ch";
+if(i<state.typed.length)cls+=state.typed[i]===state.text[i]?" correct":" wrong";
+else if(i===state.typed.length)cls+=" current";
+html+='<span class="'+cls+'">'+(state.text[i]===" "?"&nbsp;":state.text[i].replace(/&/g,"&amp;").replace(/</g,"&lt;"))+"</span>"}
+$("words").innerHTML=html;
+}
+function metrics(){
+var correct=0,wrong=0;
+for(var i=0;i<state.typed.length;i++){if(state.typed[i]===state.text[i])correct++;else wrong++}
+var elapsed=state.started?(Date.now()-state.started)/1000:0;
+var mins=Math.max(elapsed,0.1)/60;
+var wpm=Math.round((correct/5)/mins);
+var raw=Math.round((state.typed.length/5)/mins);
+var acc=state.typed.length?Math.round(correct/state.typed.length*100):100;
+return{correct:correct,wrong:wrong,elapsed:elapsed,wpm:state.started?wpm:0,raw:state.started?raw:0,acc:acc};
+}
+function updateStats(){
+var m=metrics();$("statWpm").textContent=m.wpm;$("statAcc").textContent=m.acc+"%";
+if(state.mode==="time")$("statTime").textContent=Math.max(0,Math.ceil(state.seconds-m.elapsed))+"s";
+else $("statTime").textContent=Math.floor(m.elapsed)+"s";
+return m;
+}
+function restart(){
+clearInterval(state.timer);state.text=buildText();state.typed="";state.started=0;state.finished=false;state.samples=[];
+$("testHint").textContent="Click here and start typing. Paste is blocked, Backspace corrects.";
+render();updateStats();
+}
+$("restartBtn").addEventListener("click",function(){restart();$("testArea").focus()});
+$("againBtn").addEventListener("click",function(){show("home");restart()});
+function finish(){
+if(state.finished)return;state.finished=true;clearInterval(state.timer);
+var m=metrics();
+var mean=state.samples.length?state.samples.reduce(function(a,b){return a+b},0)/state.samples.length:m.wpm;
+var variance=state.samples.length?state.samples.reduce(function(a,b){return a+(b-mean)*(b-mean)},0)/state.samples.length:0;
+var cons=mean?Math.max(0,Math.round(100-(Math.sqrt(variance)/mean*100))):100;
+$("resWpm").textContent=m.wpm;$("resAcc").textContent=m.acc+"%";$("resRaw").textContent=m.raw;$("resCons").textContent=cons+"%";
+$("resChars").textContent="Correct "+m.correct+", incorrect "+m.wrong+", missed "+Math.max(0,state.text.length-state.typed.length)+", extra 0";
+var pct=Math.min(100,Math.round(m.wpm/216*100));
+$("wrBar").style.width=pct+"%";
+$("wrText").textContent="Your score is "+pct+"% of the world record, gap "+Math.max(0,216-m.wpm)+" WPM.";
+state.tests++;state.xp+=Math.max(10,m.wpm);
+if(state.mode==="time")state.bestTime=Math.max(state.bestTime,m.wpm);else state.bestWords=Math.max(state.bestWords,m.wpm);
+$("profTests").textContent=state.tests;$("profBestTime").textContent=state.bestTime+" WPM";$("profBestWords").textContent=state.bestWords+" WPM";
+$("xpText").textContent="Level 8, "+state.xp.toLocaleString()+" XP, "+Math.max(0,7000-state.xp)+" XP to Level 9";
+drawChart();show("results");
+}
+function drawChart(){
+var c=$("resChart"),ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);
+var data=state.samples.length>1?state.samples:[0,metrics().wpm];
+var max=Math.max.apply(null,data.concat([10]));
+ctx.strokeStyle="#7c3aed";ctx.lineWidth=4;ctx.beginPath();
+data.forEach(function(v,i){var x=30+i*(c.width-60)/Math.max(1,data.length-1);var y=c.height-30-(v/max)*(c.height-60);
+if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});
+ctx.stroke();ctx.fillStyle="#9aa3af";ctx.font="16px Inter";ctx.fillText("WPM over time, peak "+Math.round(max),30,28);
+}
+$("testArea").addEventListener("paste",function(e){e.preventDefault()});
+document.addEventListener("keydown",function(e){
+if(!$("view-home").classList.contains("active")||state.finished)return;
+if(e.metaKey||e.ctrlKey||e.altKey)return;
+if(e.key==="Backspace"){state.typed=state.typed.slice(0,-1);render();updateStats();e.preventDefault();return}
+if(e.key.length!==1)return;
+if(!state.started){state.started=Date.now();
+state.timer=setInterval(function(){var m=updateStats();state.samples.push(m.wpm);
+if(state.mode==="time"&&m.elapsed>=state.seconds)finish()},500)}
+if(state.typed.length<state.text.length)state.typed+=e.key;
+render();var m2=updateStats();
+var wordsDone=state.typed.trim()?state.typed.trim().split(/\s+/).length:0;
+if(state.mode==="words"&&wordsDone>=state.wordTarget&&state.typed.endsWith(" "))finish();
+if(state.typed.length>=state.text.length)finish();
+e.preventDefault();
+});
+var audioCtx=null,osc=null;
+$("musicBtn").addEventListener("click",function(){
+if(!state.premium){show("premium");return}
+$("musicBox").classList.toggle("open")});
+$("musicPlay").addEventListener("click",function(){
+var track=$("musicTrack").value;
+if(osc){osc.stop();osc=null;$("musicPlay").textContent="Play";return}
+if(track==="none")return;
+audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+osc=audioCtx.createOscillator();var gain=audioCtx.createGain();
+osc.frequency.value=track==="lofi"?220:track==="upbeat"?440:330;
+osc.type=track==="electronic"?"sawtooth":"sine";gain.gain.value=0.04;
+osc.connect(gain);gain.connect(audioCtx.destination);osc.start();
+$("musicPlay").textContent="Stop";
+});
+$("premiumToggle").addEventListener("click",function(){
+state.premium=!state.premium;
+this.textContent=state.premium?"Premium demo is on":"Premium demo is off, tap to enable";
+$("profileMeta").textContent="Demo account, Premium demo "+(state.premium?"active":"off");
+});
+$("loginForm").addEventListener("submit",function(e){e.preventDefault();
+state.user=$("loginUser").value||"Prince";$("authBtn").textContent=state.user;
+$("profileName").textContent=state.user;show("profile")});
+$("registerForm").addEventListener("submit",function(e){e.preventDefault();
+if($("regPass").value!==$("regPass2").value){$("regMsg").textContent="Passwords do not match.";return}
+state.user=$("regUser").value;$("authBtn").textContent=state.user;$("profileName").textContent=state.user;show("profile")});
+var lbFilter="all";
+seg("lbSeg","lb",function(v){lbFilter=v;renderLb()});
+$("lbDuration").addEventListener("change",renderLb);
+$("lbSort").addEventListener("change",renderLb);
+function renderLb(){
+var dur=+$("lbDuration").value,sort=$("lbSort").value;
+var rows=lbData.filter(function(r){
+if(lbFilter==="personal")return r.name===state.user;
+if(lbFilter==="all")return r.dur===dur;
+return r.period===lbFilter&&r.dur===dur||r.period===lbFilter&&lbFilter!=="all"&&r.dur===dur;
+});
+if(lbFilter!=="all"&&lbFilter!=="personal")rows=lbData.filter(function(r){return r.period===lbFilter});
+rows.sort(function(a,b){return sort==="accuracy"?b.acc-a.acc:sort==="xp"?b.xp-a.xp:b.wpm-a.wpm});
+$("lbBody").innerHTML=rows.map(function(r,i){
+return "<tr><td>"+(i===0?'<span class="crown">1</span>':i+1)+"</td><td>"+r.name+(r.pro?' <span class="badge">PRO</span>':"")+"</td><td>"+r.wpm+"</td><td>"+r.acc+"%</td><td>"+r.raw+"</td><td>"+r.xp.toLocaleString()+"</td><td>"+r.date+"</td></tr>";
+}).join("")||'<tr><td colspan="7">No sample results for this filter.</td></tr>';
+}
+restart();renderLb();
+})();
+</script>
+</body>
+</html>
